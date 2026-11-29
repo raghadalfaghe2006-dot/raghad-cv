@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السيرة الذاتية | رغد الفقيه - تقنية المعلومات والأمن السيبراني</title>
+    
+    <!-- استيراد خط Tajawal و Cairo من Google Fonts لدعم اللغة العربية بشكل أنيق وعصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- استيراد مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- استيراد إطار عمل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        heading: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        cyber: {
+                            teal: '#0d9488',
+                            dark: '#0f172a',
+                            slate: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- تنسيقات مخصصة للطباعة (A4 PDF) ووضع التعديل المباشر -->
+    <style>
+        /* تحسين جودة الخطوط */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* تنسيق وضع التعديل المباشر */
+        [contenteditable="true"] {
+            outline: 2px dashed #0d9488;
+            outline-offset: 3px;
+            border-radius: 6px;
+            background-color: rgba(13, 148, 136, 0.05);
+            transition: all 0.2s ease;
+        }
+        [contenteditable="true"]:focus {
+            outline: 2px solid #2563eb;
+            background-color: rgba(37, 99, 235, 0.08);
+        }
+
+        /* شريط التمرير الأنيق */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+
+        /* إعدادات الطباعة وتصدير PDF الاحترافية */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            /* إخفاء شريط الأدوات العلوي والإشعارات عند الطباعة */
+            .no-print {
+                display: none !important;
+            }
+            /* ضبط حاوية السيرة الذاتية لتملأ صفحة A4 بدقة */
+            #cv-document {
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                border-radius: 0 !important;
+                border: none !important;
+            }
+            /* إجبار الوضع النهاري عند الطباعة لضمان وضوح الحبر */
+            .dark #cv-document {
+                background-color: #ffffff !important;
+                color: #1e293b !important;
+            }
+            .dark .cv-card {
+                background-color: #f8fafc !important;
+                border-color: #e2e8f0 !important;
+            }
+            .dark .text-gray-300, .dark .text-gray-400 {
+                color: #475569 !important;
+            }
+            .dark .text-white {
+                color: #0f172a !important;
+            }
+            /* الحفاظ على ألوان الترويسة والشريط الجانبي في الطباعة */
+            .print-keep-dark {
+                background-color: #0f172a !important;
+                color: #ffffff !important;
+            }
+            .print-keep-dark * {
+                color: #ffffff !important;
+            }
+            .print-keep-dark .text-teal-300 {
+                color: #5eead4 !important;
+            }
+            /* منع انقسام البطاقات بين الصفحات */
+            section, .project-item, .skill-group {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors duration-300 min-h-screen pb-12">
+
+    <!-- شريط التحكم العلوي (يختفي تلقائياً عند الطباعة) -->
+    <header class="no-print sticky top-0 z-50 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-blue-700 flex items-center justify-center text-white font-bold shadow">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-slate-900 dark:text-white text-sm sm:text-base block leading-tight">بوابة السيرة الذاتية</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">جاهزة للتعديل والطباعة A4</span>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم التفاعلية -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- زر تفعيل/إيقاف تعديل النصوص -->
+                <button id="editToggleBtn" onclick="toggleEditMode()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition cursor-pointer">
+                    <i id="editIcon" class="fa-solid fa-pen-to-square text-teal-600 dark:text-teal-400"></i>
+                    <span id="editBtnText">تعديل البيانات</span>
+                </button>
+
+                <!-- زر تبديل الوضع الليلي / النهاري -->
+                <button id="themeToggleBtn" onclick="toggleTheme()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition cursor-pointer" title="تبديل المظهر">
+                    <i id="themeIcon" class="fa-solid fa-moon text-indigo-600 dark:text-amber-400"></i>
+                    <span id="themeBtnText" class="hidden sm:inline">الوضع الليلي</span>
+                </button>
+
+                <!-- زر الطباعة / التصدير إلى PDF -->
+                <button onclick="printCV()" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-l from-teal-600 to-blue-700 hover:from-teal-700 hover:to-blue-800 text-white shadow-md hover:shadow-lg transition cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>طباعة / حفظ PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- صندوق إشعارات مخصص (بديل لـ alert) -->
+    <div id="toastBox" class="no-print fixed bottom-5 left-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-teal-700 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium border border-slate-700 dark:border-teal-500">
+            <i id="toastIcon" class="fa-solid fa-circle-info text-teal-400 dark:text-white"></i>
+            <span id="toastMessage">تم تفعيل وضع التعديل</span>
+        </div>
+    </div>
+
+    <!-- الحاوية الرئيسية للسيرة الذاتية (بأبعاد A4 قياسية على الشاشات الكبيرة) -->
+    <main id="cv-document" class="max-w-[210mm] mx-auto bg-white dark:bg-slate-900 shadow-2xl rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        
+        <!-- 1. الترويسة العلوية (Header) -->
+        <div class="print-keep-dark bg-gradient-to-l from-slate-900 via-slate-800 to-teal-950 text-white p-6 sm:p-8 relative overflow-hidden">
+            <!-- زخرفة هندسية تقنية خفيفة في الخلفية -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="grid-pattern" width="32" height="32" patternUnits="userSpaceOnUse">
+                            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid-pattern)"/>
+                </svg>
+            </div>
+
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <!-- الاسم والمسمى الوظيفي -->
+                <div class="flex items-center gap-4 sm:gap-5">
+                    <!-- شعار الأحرف الأولى (Monogram Avatar) -->
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-teal-500 to-blue-600 p-0.5 shadow-lg shrink-0">
+                        <div class="w-full h-full bg-slate-900/90 rounded-[14px] flex flex-col items-center justify-center">
+                            <span class="text-2xl sm:text-3xl font-extrabold tracking-wider text-teal-300">ر.ف</span>
+                            <span class="text-[10px] text-slate-400 tracking-widest mt-0.5">IT & SEC</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h1 class="editable text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-1.5">
+                            رغد الفقيه
+                        </h1>
+                        <p class="editable text-sm sm:text-base font-semibold text-teal-300 flex flex-wrap items-center gap-2">
+                            <span>طالبة تقنية معلومات</span>
+                            <span class="text-slate-500">•</span>
+                            <span>متخصصة في الأمن السيبراني وهندسة البرمجيات</span>
+                        </p>
+                        <p class="editable text-xs sm:text-sm text-slate-300 mt-1.5">
+                            مطورة تطبيقات ويب وهواتف ذكية (Flutter & PHP) ومهتمة بأمن الشبكات
+                        </p>
+                    </div>
+                </div>
+
+                <!-- معلومات التواصل السريعة -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2 text-xs sm:text-sm text-slate-200 border-t md:border-t-0 md:border-r border-slate-700/80 pt-4 md:pt-0 md:pr-6 shrink-0">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-teal-300 shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </span>
+                        <span class="editable">اليمن - صنعاء</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-teal-300 shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <span class="editable" dir="ltr">raghad.alfaqih@gmail.com</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-teal-300 shrink-0">
+                            <i class="fa-solid fa-phone"></i>
+                        </span>
+                        <span class="editable" dir="ltr">+967 775317880</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-teal-300 shrink-0">
+                            <i class="fa-solid fa-phone"></i>
+                        </span>
+                        <span class="editable" dir="ltr">+967 770 000 000</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-teal-300 shrink-0">
+                            <i class="fa-brands fa-github"></i>
+                        </span>
+                        <span class="editable" dir="ltr">github.com/raghad-alfaqih</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- جسم السيرة الذاتية (تخطيط من عمودين متجاوبين) -->
+        <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-7">
+            
+            <!-- العمود الأيمن الرئيسي (8 أعمدة): النبذة، التعليم، المشاريع البارزة -->
+            <div class="md:col-span-8 space-y-7">
+                
+                <!-- 2. النبذة المهنية -->
+                <section>
+                    <div class="flex items-center gap-2.5 mb-3 pb-2 border-b-2 border-teal-600/20 dark:border-teal-500/20">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600/10 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 flex items-center justify-center">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">النبذة المهنية</h2>
+                    </div>
+                    <p class="editable text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 text-justify">
+                        طالبة طموحة ومطورة برمجيات في مجال <strong class="text-slate-800 dark:text-white">تقنية المعلومات</strong>، أجمع بين الخلفية الأكاديمية المتينة والخبرة العملية في مجالات <strong class="text-teal-700 dark:text-teal-400">الأمن السيبراني، وهندسة البرمجيات، وتطوير تطبيقات الويب والهواتف الذكية</strong>. أمتلك شغفاً كبيراً ببناء أنظمة برمجية آمنة وقابلة للتوسع، وتأمين البنى التحتية للشبكات، وتحويل الأفكار التقنية إلى حلول رقمية فعّالة تخدم المستخدمين بكفاءة وموثوقية عالية.
+                    </p>
+                </section>
+
+                <!-- 3. التعليم -->
+                <section>
+                    <div class="flex items-center gap-2.5 mb-3.5 pb-2 border-b-2 border-teal-600/20 dark:border-teal-500/20">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600/10 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">المؤهل الأكاديمي</h2>
+                    </div>
+
+                    <div class="cv-card bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-4 relative pr-5">
+                        <div class="absolute right-0 top-4 bottom-4 w-1 bg-teal-600 rounded-l-full"></div>
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="editable font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                                    بكالوريوس في تقنية المعلومات (Information Technology)
+                                </h3>
+                                <p class="editable text-sm font-semibold text-teal-700 dark:text-teal-400 mt-0.5">
+                                    الجامعة التخصصية الحديثة (Modern Specialized University)
+                                </p>
+                            </div>
+                            <span class="editable inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300">
+                                <i class="fa-regular fa-calendar"></i>
+                                مستمرة - متوقع التخرج 2026
+                            </span>
+                        </div>
+                        <p class="editable text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+                            التركيز الأكاديمي على: أمن المعلومات والشبكات، تحليل وتصميم النظم (هندسة البرمجيات)، قواعد البيانات المتقدمة، وتطوير تطبيقات الويب والهواتف الذكية.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 4. المشاريع التقنية البارزة -->
+                <section>
+                    <div class="flex items-center gap-2.5 mb-3.5 pb-2 border-b-2 border-teal-600/20 dark:border-teal-500/20">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600/10 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 flex items-center justify-center">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">المشاريع التقنية البارزة</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- المشروع الأول: pfSense & Radius -->
+                        <div class="project-item cv-card bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-4 hover:border-teal-500/50 transition">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <h3 class="editable font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-shield-halved text-teal-600 dark:text-teal-400"></i>
+                                    <span>نظام أمان شبكي متكامل باستخدام pfSense و FreeRADIUS</span>
+                                </h3>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300">أمن الشبكات</span>
+                            </div>
+                            <p class="editable text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-2.5">
+                                تصميم وتنفيذ بنية تحتية آمنة لإدارة الشبكات والتحكم بالوصول (AAA)، تتضمن جدار حماية متقدم، بوابة مصادقة مركزية (Captive Portal) مرتبطة بخادم RADIUS، وتصفية حركة المرور لمراقبة وحماية الشبكة من الاختراقات.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="editable text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">pfSense Firewall</span>
+                                <span class="editable text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">RADIUS Server</span>
+                                <span class="editable text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">Network Security</span>
+                                <span class="editable text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">Captive Portal</span>
+                            </div>
+                        </div>
+
+                        <!-- المشروع الثاني: تطبيق متجر إلكتروني بـ Flutter -->
+                        <div class="project-item cv-card bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-4 hover:border-teal-500/50 transition">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <h3 class="editable font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-mobile-screen-button text-blue-600 dark:text-blue-400"></i>
+                                    <span>تطبيق متجر إلكتروني متكامل (E-Commerce Mobile App)</span>
+                                </h3>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300">تطوير تطبيقات</span>
+                            </div>
+                            <p class="editable text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-2.5">
+                                تطوير تطبيق جوال متعدد المنصات بواجهة مستخدم عصرية وسلسة، يدعم تصفح المنتجات، إدارة سلة المشتريات، تتبع الطلبات، ونظام مصادقة آمن للمستخدمين مع لوحة تحكم خلفية لإدارة المخزون.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="editable text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">Flutter & Dart</span>
+                                <span class="editable text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">RESTful API</span>
+                                <span class="editable text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">PHP & MySQL</span>
+                                <span class="editable text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">UI/UX Design</span>
+                            </div>
+                        </div>
+
+                        <!-- المشروع الثالث: موقع ويب منشور على GitHub Pages -->
+                        <div class="project-item cv-card bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-4 hover:border-teal-500/50 transition">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <h3 class="editable font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-globe text-indigo-600 dark:text-indigo-400"></i>
+                                    <span>موقع ويب تعريفي وتفاعلي منشور على GitHub Pages</span>
+                                </h3>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">تطوير الويب</span>
+                            </div>
+                            <p class="editable text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-2.5">
+                                بناء ونشر موقع ويب متجاوب بالكامل مع كافة أحجام الشاشات، مع تطبيق معايير الأداء العالي، وإدارة الإصدارات البرمجية عبر Git و GitHub والنشر المستمر (CI/CD) على منصة GitHub Pages.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="editable text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">HTML5 / CSS3</span>
+                                <span class="editable text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">JavaScript</span>
+                                <span class="editable text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">Git & GitHub Pages</span>
+                                <span class="editable text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200">Responsive Web</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- العمود الأيسر الجانبي (4 أعمدة): المهارات التقنية، الأدوات والشهادات، اللغات -->
+            <div class="md:col-span-4 space-y-6 md:border-r md:border-slate-200 dark:md:border-slate-800 md:pr-6">
+                
+                <!-- 5. المهارات التقنية -->
+                <section>
+                    <div class="flex items-center gap-2.5 mb-3.5 pb-2 border-b-2 border-teal-600/20 dark:border-teal-500/20">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600/10 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 flex items-center justify-center">
+                            <i class="fa-solid fa-code"></i>
+                        </span>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white">المهارات التقنية</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- الأمن السيبراني والشبكات -->
+                        <div class="skill-group">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-lock"></i>
+                                <span>الأمن السيبراني والشبكات</span>
+                            </h3>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">pfSense Firewall</span>
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">RADIUS Authentication</span>
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">تأمين الشبكات (Network Security)</span>
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">تحليل الثغرات الأساسية</span>
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">بروتوكولات TCP/IP & VPN</span>
+                            </div>
+                        </div>
+
+                        <!-- تطوير الويب وتطبيقات الجوال -->
+                        <div class="skill-group">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-laptop-code"></i>
+                                <span>تطوير الويب والجوال</span>
+                            </h3>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Flutter & Dart</span>
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">PHP (Back-End)</span>
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">HTML5 & CSS3</span>
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">JavaScript</span>
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">MySQL / SQLite</span>
+                            </div>
+                        </div>
+
+                        <!-- هندسة البرمجيات -->
+                        <div class="skill-group">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-cubes"></i>
+                                <span>هندسة البرمجيات</span>
+                            </h3>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">تحليل وتصميم النظم (SDLC)</span>
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">نمذجة UML</span>
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">البرمجة كائنية التوجه (OOP)</span>
+                                <span class="editable text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Clean Architecture</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. الأدوات والبيئات التقنية -->
+                <section>
+                    <div class="flex items-center gap-2.5 mb-3 pb-2 border-b-2 border-teal-600/20 dark:border-teal-500/20">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600/10 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 flex items-center justify-center">
+                            <i class="fa-solid fa-toolbox"></i>
+                        </span>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white">الأدوات والأنظمة</h2>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check-circle text-teal-600 dark:text-teal-400 text-xs"></i>
+                            <span class="editable">أنظمة التشغيل: Linux (Kali / Ubuntu) & Windows</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check-circle text-teal-600 dark:text-teal-400 text-xs"></i>
+                            <span class="editable">إدارة الكود: Git, GitHub & GitHub Pages</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check-circle text-teal-600 dark:text-teal-400 text-xs"></i>
+                            <span class="editable">بيئات المحاكاة: VMware, VirtualBox, Cisco Packet Tracer</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check-circle text-teal-600 dark:text-teal-400 text-xs"></i>
+                            <span class="editable">أدوات التطوير: VS Code, Android Studio, XAMPP</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 7. الشهادات والدورات التدريبية -->
+                <section>
+                    <div class="flex items-center gap-2.5 mb-3 pb-2 border-b-2 border-teal-600/20 dark:border-teal-500/20">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600/10 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 flex items-center justify-center">
+                            <i class="fa-solid fa-award"></i>
+                        </span>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white">الشهادات والدورات</h2>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div class="cv-card bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+                            <h4 class="editable font-bold text-xs sm:text-sm text-slate-900 dark:text-white">أساسيات الأمن السيبراني وحماية الشبكات</h4>
+                            <p class="editable text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">شهادة تدريبية معتمدة • أمن المعلومات</p>
+                        </div>
+                        <div class="cv-card bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+                            <h4 class="editable font-bold text-xs sm:text-sm text-slate-900 dark:text-white">تطوير تطبيقات الهواتف الذكية باستخدام Flutter</h4>
+                            <p class="editable text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">دورة تطبيقية متكاملة • برمجة التطبيقات</p>
+                        </div>
+                        <div class="cv-card bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+                            <h4 class="editable font-bold text-xs sm:text-sm text-slate-900 dark:text-white">تطوير مواقع الويب وقواعد البيانات (PHP & MySQL)</h4>
+                            <p class="editable text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">مسار تطوير الويب الشامل</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. اللغات والمهارات الشخصية -->
+                <section>
+                    <div class="flex items-center gap-2.5 mb-3 pb-2 border-b-2 border-teal-600/20 dark:border-teal-500/20">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600/10 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 flex items-center justify-center">
+                            <i class="fa-solid fa-language"></i>
+                        </span>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white">اللغات</h2>
+                    </div>
+                    <div class="space-y-2.5 text-xs sm:text-sm">
+                        <div>
+                            <div class="flex justify-between font-semibold mb-1">
+                                <span class="editable">اللغة العربية</span>
+                                <span class="editable text-teal-700 dark:text-teal-400">اللغة الأم</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-teal-600 rounded-full w-full"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-semibold mb-1">
+                                <span class="editable">اللغة الإنجليزية</span>
+                                <span class="editable text-blue-700 dark:text-blue-400">جيد جداً (تقني)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-600 rounded-full w-[82%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- تذييل الصفحة -->
+        <footer class="bg-slate-50 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 px-6 py-3 text-center text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2">
+            <span class="editable">رغد الفقيه — سيرة ذاتية تقنية</span>
+            <span class="no-print text-[11px]">يمكنك النقر على زر "تعديل البيانات" لتخصيص أي نص قبل الطباعة</span>
+        </footer>
+    </main>
+
+    <!-- البرمجة التفاعلية (JavaScript) -->
+    <script>
+        let isEditMode = false;
+        let toastTimeout;
+
+        // دالة إظهار الإشعارات الأنيقة بدلاً من alert
+        function showToast(message, iconClass = 'fa-circle-check') {
+            const toastBox = document.getElementById('toastBox');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = `fa-solid ${iconClass} text-teal-400 dark:text-white`;
+
+            toastBox.classList.remove('translate-y-20', 'opacity-0');
+            toastBox.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('translate-y-20', 'opacity-0');
+                toastBox.classList.remove('translate-y-0', 'opacity-100');
+            }, 3500);
+        }
+
+        // تبديل وضع تعديل النصوص مباشرة على الصفحة
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const editableElements = document.querySelectorAll('.editable');
+            const editBtnText = document.getElementById('editBtnText');
+            const editIcon = document.getElementById('editIcon');
+            const editToggleBtn = document.getElementById('editToggleBtn');
+
+            editableElements.forEach(el => {
+                el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+            });
+
+            if (isEditMode) {
+                editBtnText.textContent = 'حفظ التعديلات';
+                editIcon.className = 'fa-solid fa-check text-emerald-600 dark:text-emerald-400';
+                editToggleBtn.classList.add('ring-2', 'ring-teal-500');
+                showToast('وضع التعديل مفعّل: انقر على أي نص لتعديله مباشرة.', 'fa-pen-to-square');
+            } else {
+                editBtnText.textContent = 'تعديل البيانات';
+                editIcon.className = 'fa-solid fa-pen-to-square text-teal-600 dark:text-teal-400';
+                editToggleBtn.classList.remove('ring-2', 'ring-teal-500');
+                showToast('تم حفظ التعديلات بنجاح! السيرة الذاتية جاهزة للطباعة.', 'fa-circle-check');
+            }
+        }
+
+        // تبديل الوضع الليلي والنهاري
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+            const themeBtnText = document.getElementById('themeBtnText');
+
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                htmlEl.classList.add('light');
+                themeIcon.className = 'fa-solid fa-moon text-indigo-600';
+                themeBtnText.textContent = 'الوضع الليلي';
+                showToast('تم التبديل إلى الوضع النهاري', 'fa-sun');
+            } else {
+                htmlEl.classList.remove('light');
+                htmlEl.classList.add('dark');
+                themeIcon.className = 'fa-solid fa-sun text-amber-400';
+                themeBtnText.textContent = 'الوضع النهاري';
+                showToast('تم التبديل إلى الوضع الليلي', 'fa-moon');
+            }
+        }
+
+        // تجهيز وطباعة السيرة الذاتية أو حفظها كملف PDF
+        function printCV() {
+            // إيقاف وضع التعديل تلقائياً قبل الطباعة لإزالة الحدود المتقطعة
+            if (isEditMode) {
+                toggleEditMode();
+            }
+            setTimeout(() => {
+                window.print();
+            }, 150);
+        }
+    </script>
+</body>
+</html>
